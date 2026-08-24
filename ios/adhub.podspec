@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'adhub'
-  s.version          = '0.2.7'
+  s.version          = '0.2.8'
   s.summary          = 'A Flutter package that simplifies ad integration with a unified API for banner, interstitial, and rewarded ads.'
   s.description      = <<-DESC
 A Flutter package that simplifies ad integration with a unified API for banner, interstitial, and rewarded ads.
@@ -9,7 +9,7 @@ A Flutter package that simplifies ad integration with a unified API for banner, 
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'adhub' => 'noreply@example.com' }
   s.source           = { :path => '.' }
-  s.source_files     = 'Classes/**/*'
+  s.source_files     = 'adhub/Sources/adhub/**/*'
   s.dependency 'Flutter'
   s.platform = :ios, '15.0'
 

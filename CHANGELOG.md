@@ -1,3 +1,7 @@
+## 0.2.8
+
+* Chore: Bumped `google_mobile_ads` to `^9.1.0` (from `^9.0.0`) - purely additive on the Dart side (Ad Preloading APIs, `ConsentRequestParameters.setConsentSyncId()`, `RequestConfiguration.ageRestrictedTreatment`, `AdManagerBannerAd.isMounted`), no breaking API changes. Bumps the underlying native SDKs to Google Mobile Ads 25.4.0 (Android) and 13.7.0 (iOS).
+
 ## 0.2.7
 
 * Chore: Bumped Android toolchain (AGP 9.3.1, Gradle 9.7.1, Kotlin 2.4.10, `compileSdk` 37, Java 21) and AppLovin/Unity mediation adapters to latest. Consuming apps now need `compileSdk >= 37` and JDK 21.
