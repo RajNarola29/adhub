@@ -29,6 +29,10 @@ class HouseBannerAd extends StatelessWidget {
     final double ratingValue =
         double.tryParse('${ad['rating'] ?? '4.5'}') ?? 4.5;
 
+    final String cta = '${ad['cta'] ?? ''}'.trim();
+    final String btnLabel =
+        cta.isNotEmpty ? cta : (Platform.isIOS ? 'GET' : 'INSTALL');
+
     return DefaultTextStyle(
       style: const TextStyle(inherit: false, decoration: TextDecoration.none),
       child: GestureDetector(
@@ -152,7 +156,7 @@ class HouseBannerAd extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                Platform.isIOS ? 'GET' : 'INSTALL',
+                btnLabel,
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,

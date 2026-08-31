@@ -1,3 +1,9 @@
+## 0.2.9
+
+* Feat: House ad entries now support an optional `cta` field to override the action-button label (e.g. `"VISIT"`, `"PLAY"` for a website promo). Falls back to the existing `GET`/`INSTALL` (banner) and `GET APP`/`INSTALL APP` (native) device defaults when absent.
+* Change: `HouseAdManager` no longer filters house ad entries by device platform. Each app's remote config is already platform-scoped, so the per-entry `platform` field was redundant; it is retained in the JSON for panel-side identification only. Entries are now filtered on `enabled` alone and rotated round-robin as before.
+* Chore: Bumped `firebase_core` to `^4.14.0` (from `^4.13.0`) and `firebase_messaging` to `^16.6.0` (from `^16.5.0`) - patch/minor updates, no breaking API changes.
+
 ## 0.2.8
 
 * Chore: Bumped `google_mobile_ads` to `^9.1.0` (from `^9.0.0`) - purely additive on the Dart side (Ad Preloading APIs, `ConsentRequestParameters.setConsentSyncId()`, `RequestConfiguration.ageRestrictedTreatment`, `AdManagerBannerAd.isMounted`), no breaking API changes. Bumps the underlying native SDKs to Google Mobile Ads 25.4.0 (Android) and 13.7.0 (iOS).

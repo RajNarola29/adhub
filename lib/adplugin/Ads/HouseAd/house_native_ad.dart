@@ -39,6 +39,9 @@ class HouseNativeAd extends StatelessWidget {
     final double btnFontSize = isIpad ? 20 : 16;
 
     final double ratingValue = double.tryParse('${ad['rating'] ?? '4.5'}') ?? 4.5;
+    final String cta = '${ad['cta'] ?? ''}'.trim();
+    final String btnLabel =
+        cta.isNotEmpty ? cta : (Platform.isIOS ? 'GET APP' : 'INSTALL APP');
     final String logoAsset = isDark ? 'assets/logos/light-logo.svg' : 'assets/logos/dark-logo.svg';
     final String nameAsset = isDark ? 'assets/logos/light-name.svg' : 'assets/logos/dark-name.svg';
 
@@ -123,7 +126,7 @@ class HouseNativeAd extends StatelessWidget {
               ),
               onPressed: _open,
               child: Text(
-                Platform.isIOS ? 'GET APP' : 'INSTALL APP',
+                btnLabel,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: btnFontSize),
               ),
             ),
