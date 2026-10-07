@@ -28,6 +28,7 @@ class GoogleNative extends HookWidget {
 
     loadAd() async {
       await GoogleInit.ready;
+      if (!context.mounted) return;
       nativeAd.value = NativeAd(
         adUnitId: !mainJson.isTestOn
             ? '${mainJson.data!['ad_config']['admob_native']}'
@@ -37,10 +38,12 @@ class GoogleNative extends HookWidget {
         factoryId: 'adFactoryExample',
         listener: NativeAdListener(
           onAdLoaded: (ad) {
+            if (!context.mounted) return;
             nativeAdIsLoaded.value = true;
           },
           onAdFailedToLoad: (ad, error) {
             ad.dispose();
+            if (!context.mounted) return;
             onFailed();
           },
           onAdClicked: (ad) {},

@@ -13,7 +13,7 @@ let package = Package(
     .package(name: "FlutterFramework", path: "../FlutterFramework"),
     .package(
       url: "https://github.com/googleads/googleads-mobile-ios-mediation-applovin.git",
-      from: "13.6.300"
+      from: "13.6.400"
     ),
     .package(
       url: "https://github.com/googleads/googleads-mobile-ios-mediation-meta.git",
@@ -21,7 +21,7 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/googleads/googleads-mobile-ios-mediation-unity.git",
-      from: "4.19.000"
+      from: "4.21.000"
     ),
   ],
   targets: [

@@ -17,8 +17,19 @@ class GoogleRewarded {
     required Function() onComplete,
     required Function() onFailed,
   }) async {
+    // Read before the await (the context may be gone afterwards).
+    final MainJson mainJson = context.read<MainJson>();
+    final AdLoaderProvider loader = context.read<AdLoaderProvider>();
     await GoogleInit.ready;
-    MainJson mainJson = context.read<MainJson>();
+
+    // The reward callback and the dismiss callback can both ask to complete
+    // (rewardOverRide) - only let the first one through.
+    bool completed = false;
+    void completeOnce() {
+      if (completed) return;
+      completed = true;
+      onComplete();
+    }
 
     RewardedAd.load(
       adUnitId: !mainJson.isTestOn
@@ -39,20 +50,21 @@ class GoogleRewarded {
               ad.dispose();
             },
             onAdDismissedFullScreenContent: (ad) {
-              if (mainJson.data!['version_config'][mainJson.version]['globalConfig']['rewardOverRide'] ?? false) {
-                onComplete();
+              if (mainJson.data?['version_config']?[mainJson
+                      .version]?['globalConfig']?['rewardOverRide'] ??
+                  false) {
+                completeOnce();
               }
-              context.read<AdLoaderProvider>().isAdLoading = false;
+              loader.isAdLoading = false;
               ad.dispose();
             },
             onAdClicked: (ad) {},
           );
           onLoaded();
           _rewardedAd!.show(
-            onUserEarnedReward: (ad, reward) {
-              onComplete();
-              ad.dispose();
-            },
+            // Not disposed here: the ad is still on screen until the user
+            // closes it, and onAdDismissedFullScreenContent disposes it.
+            onUserEarnedReward: (ad, reward) => completeOnce(),
           );
         },
         onAdFailedToLoad: (LoadAdError error) {

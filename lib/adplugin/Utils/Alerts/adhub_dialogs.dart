@@ -25,7 +25,9 @@ class AdhubDialogs {
             CupertinoDialogAction(
               child: const Text("Update Now"),
               onPressed: () {
-                try { launchUrl(Uri.parse(url)); } catch (_) {}
+                try {
+                  launchUrl(Uri.parse(url));
+                } catch (_) {}
               },
             ),
           ],
@@ -44,12 +46,22 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.system_update_rounded, size: 60, color: Colors.blueAccent),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.system_update_rounded,
+              size: 60,
+              color: Colors.blueAccent,
+            ),
             title: Text(
               "New Update Available",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "New update for your app is now available. Please update the app to continue.",
@@ -57,18 +69,29 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blueAccent,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15),
+                  ),
                 ),
-                child: const Text("UPDATE NOW", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(
+                  "UPDATE NOW",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
                 onPressed: () {
-                  try { launchUrl(Uri.parse(url)); } catch (_) {}
+                  try {
+                    launchUrl(Uri.parse(url));
+                  } catch (_) {}
                 },
               ),
             ],
@@ -92,7 +115,9 @@ class AdhubDialogs {
             CupertinoDialogAction(
               child: const Text("Download New App"),
               onPressed: () {
-                try { launchUrl(Uri.parse(url)); } catch (_) {}
+                try {
+                  launchUrl(Uri.parse(url));
+                } catch (_) {}
               },
             ),
           ],
@@ -111,12 +136,22 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.rocket_launch_rounded, size: 60, color: Colors.deepPurpleAccent),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.rocket_launch_rounded,
+              size: 60,
+              color: Colors.deepPurpleAccent,
+            ),
             title: Text(
               "App Moved!",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "We have moved to a new and improved app! Please download it to continue.",
@@ -124,18 +159,29 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.deepPurpleAccent,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15),
+                  ),
                 ),
-                child: const Text("DOWNLOAD NEW APP", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(
+                  "DOWNLOAD NEW APP",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
                 onPressed: () {
-                  try { launchUrl(Uri.parse(url)); } catch (_) {}
+                  try {
+                    launchUrl(Uri.parse(url));
+                  } catch (_) {}
                 },
               ),
             ],
@@ -145,7 +191,12 @@ class AdhubDialogs {
     }
   }
 
-  static void showSoftUpdateDialog(BuildContext context, String url, String remoteVersion, VoidCallback onProceed) {
+  static void showSoftUpdateDialog(
+    BuildContext context,
+    String url,
+    String remoteVersion,
+    VoidCallback onProceed,
+  ) {
     if (Platform.isIOS) {
       showCupertinoDialog(
         context: context,
@@ -160,7 +211,10 @@ class AdhubDialogs {
               child: const Text("Update Later"),
               onPressed: () async {
                 final prefs = await SharedPreferences.getInstance();
-                prefs.setString('soft_update_last_shown_$remoteVersion', DateTime.now().toIso8601String());
+                prefs.setString(
+                  'soft_update_last_shown_$remoteVersion',
+                  DateTime.now().toIso8601String(),
+                );
                 if (!dialogContext.mounted) return;
                 Navigator.pop(dialogContext);
                 onProceed();
@@ -170,8 +224,13 @@ class AdhubDialogs {
               child: const Text("Update Now"),
               onPressed: () async {
                 final prefs = await SharedPreferences.getInstance();
-                prefs.setString('soft_update_last_shown_$remoteVersion', DateTime.now().toIso8601String());
-                try { launchUrl(Uri.parse(url)); } catch (_) {}
+                prefs.setString(
+                  'soft_update_last_shown_$remoteVersion',
+                  DateTime.now().toIso8601String(),
+                );
+                try {
+                  launchUrl(Uri.parse(url));
+                } catch (_) {}
                 if (!dialogContext.mounted) return;
                 Navigator.pop(dialogContext);
                 onProceed();
@@ -194,12 +253,22 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.system_update, size: 60, color: Colors.blueAccent),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.system_update,
+              size: 60,
+              color: Colors.blueAccent,
+            ),
             title: Text(
               "New Version Available",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "A newer version of the app is available. Would you like to update now?",
@@ -207,7 +276,11 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               Row(
                 children: [
@@ -216,12 +289,23 @@ class AdhubDialogs {
                       style: TextButton.styleFrom(
                         foregroundColor: secondaryColor,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("LATER", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "LATER",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () async {
                         final prefs = await SharedPreferences.getInstance();
-                        prefs.setString('soft_update_last_shown_$remoteVersion', DateTime.now().toIso8601String());
+                        prefs.setString(
+                          'soft_update_last_shown_$remoteVersion',
+                          DateTime.now().toIso8601String(),
+                        );
                         if (!dialogContext.mounted) return;
                         Navigator.pop(dialogContext);
                         onProceed();
@@ -235,13 +319,26 @@ class AdhubDialogs {
                         backgroundColor: Colors.blueAccent,
                         foregroundColor: Colors.white,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("UPDATE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "UPDATE",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () async {
                         final prefs = await SharedPreferences.getInstance();
-                        prefs.setString('soft_update_last_shown_$remoteVersion', DateTime.now().toIso8601String());
-                        try { launchUrl(Uri.parse(url)); } catch (_) {}
+                        prefs.setString(
+                          'soft_update_last_shown_$remoteVersion',
+                          DateTime.now().toIso8601String(),
+                        );
+                        try {
+                          launchUrl(Uri.parse(url));
+                        } catch (_) {}
                         if (!dialogContext.mounted) return;
                         Navigator.pop(dialogContext);
                         onProceed();
@@ -258,9 +355,12 @@ class AdhubDialogs {
   }
 
   static Future<void> showRateUsDialog(MainJson mainJson) async {
-    final context = NavigationService.navigatorKey.currentContext;
-    if (context == null) return;
+    if (NavigationService.navigatorKey.currentContext == null) return;
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    // Looked up again after the await - the navigator context captured
+    // earlier may no longer be valid.
+    final context = NavigationService.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
     if (Platform.isIOS) {
       showCupertinoDialog(
         context: context,
@@ -275,7 +375,10 @@ class AdhubDialogs {
               child: const Text("Not Now"),
               onPressed: () async {
                 final prefs = await SharedPreferences.getInstance();
-                await prefs.setString('rate_us_not_now_timestamp', DateTime.now().toIso8601String());
+                await prefs.setString(
+                  'rate_us_not_now_timestamp',
+                  DateTime.now().toIso8601String(),
+                );
                 mainJson.isReviewDialogOpen = false;
                 if (!context.mounted) return;
                 Navigator.pop(context);
@@ -289,7 +392,9 @@ class AdhubDialogs {
                 mainJson.isReviewDialogOpen = false;
                 if (!context.mounted) return;
                 Navigator.pop(context);
-                RateUs().showRateUsDialog(fallbackUrl: mainJson.data?['app']?['app_store_url'] ?? '');
+                RateUs().showRateUsDialog(
+                  fallbackUrl: mainJson.data?['app']?['app_store_url'] ?? '',
+                );
               },
             ),
           ],
@@ -309,12 +414,18 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
             icon: const Icon(Icons.star_rounded, size: 60, color: Colors.amber),
             title: Text(
               "Enjoying ${packageInfo.appName}?",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "If you like our app, would you mind taking a moment to rate us?",
@@ -322,7 +433,11 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               Row(
                 children: [
@@ -331,12 +446,23 @@ class AdhubDialogs {
                       style: TextButton.styleFrom(
                         foregroundColor: secondaryColor,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("NOT NOW", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "NOT NOW",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () async {
                         final prefs = await SharedPreferences.getInstance();
-                        await prefs.setString('rate_us_not_now_timestamp', DateTime.now().toIso8601String());
+                        await prefs.setString(
+                          'rate_us_not_now_timestamp',
+                          DateTime.now().toIso8601String(),
+                        );
                         mainJson.isReviewDialogOpen = false;
                         if (!context.mounted) return;
                         Navigator.pop(context);
@@ -350,16 +476,27 @@ class AdhubDialogs {
                         backgroundColor: Colors.amber,
                         foregroundColor: Colors.white,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("RATE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "RATE",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () async {
                         final prefs = await SharedPreferences.getInstance();
                         await prefs.setBool('rate_us_completed', true);
                         mainJson.isReviewDialogOpen = false;
                         if (!context.mounted) return;
                         Navigator.pop(context);
-                        RateUs().showRateUsDialog(fallbackUrl: mainJson.data?['app']?['app_store_url'] ?? '');
+                        RateUs().showRateUsDialog(
+                          fallbackUrl:
+                              mainJson.data?['app']?['app_store_url'] ?? '',
+                        );
                       },
                     ),
                   ),
@@ -377,9 +514,10 @@ class AdhubDialogs {
   /// device's own app-settings screen, so "Enable" deep-links there instead
   /// of trying to re-trigger a prompt that won't appear.
   static Future<void> showNotificationPermissionDialog() async {
-    final context = NavigationService.navigatorKey.currentContext;
-    if (context == null) return;
+    if (NavigationService.navigatorKey.currentContext == null) return;
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    final context = NavigationService.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
 
     if (Platform.isIOS) {
       showCupertinoDialog(
@@ -419,12 +557,22 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.notifications_active_rounded, size: 60, color: Colors.amber),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.notifications_active_rounded,
+              size: 60,
+              color: Colors.amber,
+            ),
             title: Text(
               "Stay in the loop",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "Turn on notifications to hear about new rewards and updates.",
@@ -432,7 +580,11 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               Row(
                 children: [
@@ -441,9 +593,17 @@ class AdhubDialogs {
                       style: TextButton.styleFrom(
                         foregroundColor: secondaryColor,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("NOT NOW", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "NOT NOW",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
@@ -454,9 +614,17 @@ class AdhubDialogs {
                         backgroundColor: Colors.amber,
                         foregroundColor: Colors.white,
                         minimumSize: const Size(0, 50),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      child: const Text("ENABLE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      child: const Text(
+                        "ENABLE",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
                       onPressed: () {
                         Navigator.pop(context);
                         openAppSettings();
@@ -472,7 +640,10 @@ class AdhubDialogs {
     }
   }
 
-  static void showNetworkErrorDialog(BuildContext context, VoidCallback retryFetch) {
+  static void showNetworkErrorDialog(
+    BuildContext context,
+    VoidCallback retryFetch,
+  ) {
     if (Platform.isIOS) {
       showCupertinoDialog(
         context: context,
@@ -506,12 +677,22 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.wifi_off_rounded, size: 60, color: Colors.redAccent),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.wifi_off_rounded,
+              size: 60,
+              color: Colors.redAccent,
+            ),
             title: Text(
               "Network Issue",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               "Slow internet or network error. Please check your connection and try again.",
@@ -519,16 +700,25 @@ class AdhubDialogs {
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
             actionsAlignment: MainAxisAlignment.center,
-            actionsPadding: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            actionsPadding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+            ),
             actions: <Widget>[
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15),
+                  ),
                 ),
-                child: const Text("RETRY", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                child: const Text(
+                  "RETRY",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
                 onPressed: () {
                   Navigator.pop(dialogContext);
                   retryFetch();
@@ -564,19 +754,34 @@ class AdhubDialogs {
             backgroundColor: bgColor,
             surfaceTintColor: Colors.transparent,
             elevation: 10,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            icon: const Icon(Icons.build_circle_rounded, size: 60, color: Colors.orangeAccent),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            icon: const Icon(
+              Icons.build_circle_rounded,
+              size: 60,
+              color: Colors.orangeAccent,
+            ),
             title: Text(
               "Maintenance Break",
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: titleColor),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 22,
+                color: titleColor,
+              ),
             ),
             content: Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(color: contentColor, fontSize: 16),
             ),
-            contentPadding: const EdgeInsets.only(bottom: 30, left: 20, right: 20, top: 10),
+            contentPadding: const EdgeInsets.only(
+              bottom: 30,
+              left: 20,
+              right: 20,
+              top: 10,
+            ),
           );
         },
       );

@@ -105,7 +105,20 @@ class AdhubFcm {
     _appId = appId;
     if (_initialized) return;
     _initialized = true;
+    try {
+      await _initializeInternal(options, appId);
+    } catch (_) {
+      // Let a later call retry instead of leaving FCM dead until the next
+      // app restart (the flag used to stay set after a failure).
+      _initialized = false;
+      rethrow;
+    }
+  }
 
+  static Future<void> _initializeInternal(
+    FirebaseOptions options,
+    String appId,
+  ) async {
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(options: options);
     }
@@ -119,11 +132,12 @@ class AdhubFcm {
     // there's no need for a separate local notification like on Android
     // (and suppressing this while also creating our own local notification
     // is what caused foreground pushes to double-display on iOS).
-    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+    await FirebaseMessaging.instance
+        .setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
 
     // The single explicit requester for the OS notification permission
     // whenever FCM is configured for this app - see the matching skip in
@@ -294,8 +308,8 @@ class AdhubFcm {
     final String? appId = _appId;
     if (appId == null) return false;
 
-    NotificationSettings settings =
-        await FirebaseMessaging.instance.getNotificationSettings();
+    NotificationSettings settings = await FirebaseMessaging.instance
+        .getNotificationSettings();
     bool granted =
         settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional;
@@ -365,14 +379,22 @@ class AdhubFcm {
     if (lastCheckStr == null) {
       // First time this check has ever run - just start the clock, don't
       // immediately re-prompt right after the still-fresh initial ask.
-      await prefs.setString(_reaskLastCheckPrefsKey, DateTime.now().toIso8601String());
+      await prefs.setString(
+        _reaskLastCheckPrefsKey,
+        DateTime.now().toIso8601String(),
+      );
       return;
     }
 
     final DateTime lastCheck = DateTime.parse(lastCheckStr);
-    if (DateTime.now().difference(lastCheck).inDays < _reaskIntervalDays) return;
+    if (DateTime.now().difference(lastCheck).inDays < _reaskIntervalDays) {
+      return;
+    }
 
-    await prefs.setString(_reaskLastCheckPrefsKey, DateTime.now().toIso8601String());
+    await prefs.setString(
+      _reaskLastCheckPrefsKey,
+      DateTime.now().toIso8601String(),
+    );
 
     if (status.isPermanentlyDenied || status.isRestricted) {
       await AdhubDialogs.showNotificationPermissionDialog();

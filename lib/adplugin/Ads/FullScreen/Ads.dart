@@ -1,3 +1,4 @@
+// ignore_for_file: file_names
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
@@ -114,10 +115,32 @@ class Ads {
   }) {
     final mainJson = context.read<MainJson>();
     final loaderProvider = context.read<AdLoaderProvider>();
-    final int index = key != null ? (routeIndex[key] ?? 0) : currentAdIndex;
+
+    // An empty list (or an index left over from an older, longer config) used
+    // to throw a RangeError and leave the loader overlay stuck on screen.
+    if (localClick.isEmpty) {
+      loaderProvider.isAdLoading = false;
+      onComplete();
+      return;
+    }
+    final int rawIndex = key != null ? (routeIndex[key] ?? 0) : currentAdIndex;
+    final int index = rawIndex < localClick.length ? rawIndex : 0;
     final int adTypeIndex = localClick[index];
     final int listMax = localClick.length - 1;
     final v = mainJson.data?['version_config']?[mainJson.version];
+    failCounter = 0;
+
+    // Whatever happens first (ad closed, ad failed, timeout) completes the
+    // flow exactly once - a late ad finishing after the timeout fired used to
+    // call onComplete a second time (double navigation).
+    bool finished = false;
+    void finish() {
+      if (finished) return;
+      finished = true;
+      loaderProvider.isAdLoading = false;
+      timer?.cancel();
+      onComplete();
+    }
 
     if (_isInterstitialType(adTypeIndex) &&
         (v?['globalConfig']?['globalInterstitial'] ?? true) == false) {
@@ -135,14 +158,7 @@ class Ads {
     // Cooldown: fire onComplete if ad hasn't loaded within overrideTimer seconds.
     final int timeout = v?['globalConfig']?['overrideTimer'] ?? 30;
     timer?.cancel();
-    timer = Timer.periodic(
-      Duration(seconds: timeout),
-      (t) {
-        loaderProvider.isAdLoading = false;
-        onComplete();
-        t.cancel();
-      },
-    );
+    timer = Timer(Duration(seconds: timeout), finish);
 
     _dispatchAd(
       adTypeIndex: adTypeIndex,
@@ -150,9 +166,7 @@ class Ads {
       onLoaded: () => timer?.cancel(),
       onComplete: () {
         indexIncrement(key, listMax);
-        loaderProvider.isAdLoading = false;
-        timer?.cancel();
-        onComplete();
+        finish();
       },
       onFailed: () => _retryAd(
         context: context,
@@ -161,11 +175,7 @@ class Ads {
         listMax: listMax,
         localFail: localFail,
         maxFailed: maxFailed,
-        onComplete: () {
-          loaderProvider.isAdLoading = false;
-          timer?.cancel();
-          onComplete();
-        },
+        onComplete: finish,
       ),
     );
   }
@@ -243,7 +253,8 @@ class Ads {
     final v = mainJson.data?['version_config']?[mainJson.version];
     final screenConfig = v?['screens']?[route];
 
-    if (screenConfig == null || (screenConfig['localAdFlag'] ?? true) == false) {
+    if (screenConfig == null ||
+        (screenConfig['localAdFlag'] ?? true) == false) {
       loaderProvider.isAdLoading = false;
       onComplete();
       return;
@@ -272,7 +283,8 @@ class Ads {
     final v = mainJson.data?['version_config']?[mainJson.version];
     final actionConfig = v?['actions']?[actionName];
 
-    if (actionConfig == null || (actionConfig['localAdFlag'] ?? true) == false) {
+    if (actionConfig == null ||
+        (actionConfig['localAdFlag'] ?? true) == false) {
       loaderProvider.isAdLoading = false;
       onComplete();
       return;
@@ -303,8 +315,10 @@ class Ads {
     final screenConfig = v?['screens']?[route];
     final actionConfig = screenConfig?['actions']?[actionName];
 
-    if (screenConfig == null || (screenConfig['localAdFlag'] ?? true) == false ||
-        actionConfig == null || (actionConfig['localAdFlag'] ?? true) == false) {
+    if (screenConfig == null ||
+        (screenConfig['localAdFlag'] ?? true) == false ||
+        actionConfig == null ||
+        (actionConfig['localAdFlag'] ?? true) == false) {
       loaderProvider.isAdLoading = false;
       onComplete();
       return;

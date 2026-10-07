@@ -14,10 +14,11 @@ class ApplovinInterstitial {
   }) async {
     // Wait for AppLovinMAX.initialize() to complete before loading.
     // Allows splash screen ads to work with non-blocking init.
+    final MainJson mainJson = context.read<MainJson>();
     await AppLovinInit.ready;
-    MainJson mainJson = context.read<MainJson>();
 
-    final String? adUnitId = mainJson.data!['ad_config']['applovin_fullscreen'];
+    final String? adUnitId =
+        mainJson.data?['ad_config']?['applovin_fullscreen'];
     if (adUnitId == null || adUnitId.isEmpty) {
       onFailed();
       return;
@@ -26,7 +27,8 @@ class ApplovinInterstitial {
     AppLovinMAX.setInterstitialListener(
       InterstitialListener(
         onAdLoadedCallback: (ad) async {
-          bool isReady = (await AppLovinMAX.isInterstitialReady(adUnitId))!;
+          final bool isReady =
+              (await AppLovinMAX.isInterstitialReady(adUnitId)) ?? false;
           if (isReady) {
             onLoaded();
             AppLovinMAX.showInterstitial(adUnitId);
@@ -36,7 +38,11 @@ class ApplovinInterstitial {
           onFailed();
         },
         onAdDisplayedCallback: (ad) {},
-        onAdDisplayFailedCallback: (ad, error) {},
+        // Without this the loader overlay stayed up forever when the ad
+        // loaded but then failed to display.
+        onAdDisplayFailedCallback: (ad, error) {
+          onFailed();
+        },
         onAdClickedCallback: (ad) {},
         onAdHiddenCallback: (ad) {
           onComplete();

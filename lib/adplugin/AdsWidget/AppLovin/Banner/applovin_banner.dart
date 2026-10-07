@@ -25,10 +25,13 @@ class ApplovinBanner extends HookWidget {
 
     useEffect(() {
       if (adUnitId == null || adUnitId.isEmpty) {
-        onFailed();
+        // Deferred: onFailed rebuilds the parent, which is not allowed while
+        // this widget is still building.
+        Future.microtask(onFailed);
         return null;
       }
       AppLovinInit.ready.then((_) {
+        if (!context.mounted) return;
         isSdkReady.value = true;
       });
       return null;

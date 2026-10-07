@@ -14,10 +14,10 @@ class ApplovinRewarded {
   }) async {
     // Wait for AppLovinMAX.initialize() to complete before loading.
     // Allows splash screen ads to work with non-blocking init.
+    final MainJson mainJson = context.read<MainJson>();
     await AppLovinInit.ready;
-    MainJson mainJson = context.read<MainJson>();
 
-    final String? adUnitId = mainJson.data!['ad_config']['applovin_reward'];
+    final String? adUnitId = mainJson.data?['ad_config']?['applovin_reward'];
     if (adUnitId == null || adUnitId.isEmpty) {
       onFailed();
       return;
@@ -26,7 +26,8 @@ class ApplovinRewarded {
     AppLovinMAX.setRewardedAdListener(
       RewardedAdListener(
         onAdLoadedCallback: (ad) async {
-          bool isReady = (await AppLovinMAX.isRewardedAdReady(adUnitId))!;
+          final bool isReady =
+              (await AppLovinMAX.isRewardedAdReady(adUnitId)) ?? false;
           if (isReady) {
             onLoaded();
             AppLovinMAX.showRewardedAd(adUnitId);
@@ -36,7 +37,9 @@ class ApplovinRewarded {
           onFailed();
         },
         onAdDisplayedCallback: (ad) {},
-        onAdDisplayFailedCallback: (ad, error) {},
+        onAdDisplayFailedCallback: (ad, error) {
+          onFailed();
+        },
         onAdClickedCallback: (ad) {},
         onAdHiddenCallback: (ad) {
           onComplete();

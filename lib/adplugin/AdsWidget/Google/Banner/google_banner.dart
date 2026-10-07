@@ -24,6 +24,7 @@ class GoogleBanner extends HookWidget {
 
     loadAd() async {
       await GoogleInit.ready;
+      if (!context.mounted) return;
       bannerAd.value = BannerAd(
         adUnitId: !mainJson.isTestOn
             ? '${mainJson.data!['ad_config']['admob_banner']}'
@@ -34,13 +35,15 @@ class GoogleBanner extends HookWidget {
         size: AdSize.banner,
         listener: BannerAdListener(
           onAdLoaded: (ad) {
+            if (!context.mounted) return;
             isLoading.value = false;
             isFailed.value = false;
           },
           onAdFailedToLoad: (ad, error) {
+            ad.dispose();
+            if (!context.mounted) return;
             isLoading.value = false;
             isFailed.value = true;
-            ad.dispose();
             onFailed();
           },
           onAdOpened: (Ad ad) {},
@@ -55,7 +58,10 @@ class GoogleBanner extends HookWidget {
 
     useEffect(() {
       loadAd();
-      return () {};
+      // The banner used to be leaked when the screen closed.
+      return () {
+        bannerAd.value?.dispose();
+      };
     }, []);
     return isFailed.value
         ? const SizedBox(height: 0, width: 0)

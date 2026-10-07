@@ -34,6 +34,26 @@ To add this package to your Flutter project, run:
 flutter pub add adhub
 ```
 
+### Requirements
+
+| Platform | Needs |
+|---|---|
+| Android | `compileSdk` 37 or higher, JDK 21 (the app's `compileOptions` can stay on 17 or 21), Android Gradle Plugin 8.5+ |
+| iOS | Deployment target 15.0 or higher (required by OneSignal 5.7 and Google Mobile Ads) |
+| Flutter | 3.47 or newer (last tested with 3.47.0) |
+
+Plugins that still declare an old `compileSdk` (for example `applovin_max`) need the usual override in the app's root `android/build.gradle`:
+
+```groovy
+subprojects {
+    afterEvaluate { project ->
+        if (project.plugins.hasPlugin("com.android.library")) {
+            project.android { compileSdkVersion 37 }
+        }
+    }
+}
+```
+
 ---
 
 ## Push Notifications (FCM)

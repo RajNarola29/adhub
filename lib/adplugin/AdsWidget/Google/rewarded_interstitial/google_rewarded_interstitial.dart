@@ -17,8 +17,18 @@ class GoogleRewardedInterstitial {
     required Function() onComplete,
     required Function() onFailed,
   }) async {
+    // Read before the await (the context may be gone afterwards).
+    final MainJson mainJson = context.read<MainJson>();
+    final AdLoaderProvider loader = context.read<AdLoaderProvider>();
     await GoogleInit.ready;
-    MainJson mainJson = context.read<MainJson>();
+
+    bool completed = false;
+    void completeOnce() {
+      if (completed) return;
+      completed = true;
+      onComplete();
+    }
+
     RewardedInterstitialAd.load(
       adUnitId: !mainJson.isTestOn
           ? '${mainJson.data!['ad_config']['admob_reward_inter']}'
@@ -38,20 +48,22 @@ class GoogleRewardedInterstitial {
                   ad.dispose();
                 },
                 onAdDismissedFullScreenContent: (ad) {
-                  if (mainJson.data!['version_config'][mainJson.version]['globalConfig']['rewardOverRide'] ?? false) {
-                    onComplete();
+                  if (mainJson.data?['version_config']?[mainJson
+                          .version]?['globalConfig']?['rewardOverRide'] ??
+                      false) {
+                    completeOnce();
                   }
-                  context.read<AdLoaderProvider>().isAdLoading = false;
+                  loader.isAdLoading = false;
                   ad.dispose();
                 },
                 onAdClicked: (ad) {},
               );
           onLoaded();
           _rewardedInterstitialAd!.show(
-            onUserEarnedReward: (AdWithoutView ad, RewardItem rewardItem) {
-              onComplete();
-              ad.dispose();
-            },
+            // Not disposed here: the ad is still showing; the dismiss callback
+            // disposes it.
+            onUserEarnedReward: (AdWithoutView ad, RewardItem rewardItem) =>
+                completeOnce(),
           );
         },
         onAdFailedToLoad: (LoadAdError error) {

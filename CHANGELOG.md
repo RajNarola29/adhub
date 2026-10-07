@@ -1,3 +1,18 @@
+## 0.2.10
+
+* Chore: Bumped dependencies - `dio` ^5.11.1, `firebase_core` ^4.15.0, `firebase_messaging` ^16.7.0, `flutter_local_notifications` ^22.3.1, `onesignal_flutter` ^5.7.0 (iOS minimum is now 15.0, which adhub already required), `package_info_plus` ^10.2.2, `permission_handler` ^13.0.2, `shared_preferences` ^2.5.6, `url_launcher` ^6.3.3.
+* Chore: Android ad SDKs - `play-services-ads` 25.5.0, AppLovin adapter 13.6.4.2, Meta adapter 6.22.0.1, Unity adapter 4.21.0.0 and `unity-ads` 4.21.0.
+* Fix: a startup error after the config download (bad JSON, missing keys) escaped as an unhandled error and left the app on a blank screen. It now shows the usual "Network Issue" dialog with Retry. A non-200 or empty response and a JSON body served as `text/plain` are handled the same way.
+* Fix: a config without `adNetwork` or `ad_config` threw during ad setup and the app never continued. Ad setup is now null-safe and the app always continues, with ads switched off if setup failed.
+* Fix: full-screen ads - an empty `localClick` list or an index left over from an older config threw a RangeError and left the loader overlay up. `onComplete` could also fire twice when an ad finished after the timeout. It now completes exactly once, and the retry counter resets for every flow.
+* Fix: rewarded and rewarded-interstitial ads disposed the ad while it was still on screen, and `onComplete` could run twice with `rewardOverRide`. They now dispose on dismiss and complete once.
+* Fix: AppLovin interstitial and rewarded ads never reported a display failure, so the loader overlay stayed up forever. They now call `onFailed`.
+* Fix: Google banner ads were never disposed when the screen closed (leak); banner, native and AppLovin widgets no longer touch state after being disposed, and the AppLovin banner/native no longer call `onFailed` while building.
+* Fix: `AdhubFcm.initialize()` stayed marked as initialized after a failure, so FCM stayed off until the next app restart. A later call can now retry.
+* Docs: README now lists the Android and iOS requirements and the `compileSdk` override older plugins need; `pubspec.yaml` has a `repository` link.
+* Tested: Flutter 3.47.0 with Android Gradle Plugin 9.4.1, Gradle 9.8.0, Kotlin 2.4.20 (debug apk and release bundle) and iOS 15+ (release build), inside the Brawl Tools app.
+* Fix: all `use_build_context_synchronously` analyzer warnings (context is now read before awaits or re-checked after them). `Ads.dart` keeps its file name so existing imports keep working.
+
 ## 0.2.9
 
 * Feat: House ad entries now support an optional `cta` field to override the action-button label (e.g. `"VISIT"`, `"PLAY"` for a website promo). Falls back to the existing `GET`/`INSTALL` (banner) and `GET APP`/`INSTALL APP` (native) device defaults when absent.

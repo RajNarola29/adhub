@@ -10,7 +10,7 @@ import '../../../Methods/google_init.dart';
 class GoogleInterstitial {
   InterstitialAd? interstitialAd;
 
-  loadAd({
+  Future<void> loadAd({
     required BuildContext context,
     required Function() onLoaded,
     required Function() onComplete,
@@ -18,8 +18,10 @@ class GoogleInterstitial {
   }) async {
     // Wait for MobileAds.initialize() to complete before loading.
     // Allows splash screen ads to work with non-blocking init.
+    // Read before the await: the widget behind `context` can be gone by the
+    // time MobileAds finishes initializing.
+    final MainJson mainJson = context.read<MainJson>();
     await GoogleInit.ready;
-    MainJson mainJson = context.read<MainJson>();
     InterstitialAd.load(
       adUnitId: !mainJson.isTestOn
           ? '${mainJson.data!['ad_config']['admob_fullscreen']}'
