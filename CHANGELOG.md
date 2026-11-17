@@ -1,3 +1,9 @@
+## 0.2.11
+
+* Chore: Bumped dependencies to latest - `firebase_core` ^5.2.0, `firebase_messaging` ^17.1.0, `flutter_local_notifications` ^23.0.2, `google_mobile_ads` ^9.2.0, `onesignal_flutter` ^5.8.0, `flutter_svg` ^2.4.0, `flutter_hooks` ^0.21.4.
+* Chore: Android - AppLovin mediation adapter 13.7.0.0 (other Android ad SDKs were already latest).
+* Chore: iOS - Swift Package Manager adapters AppLovin 13.7.000 and Meta 6.22.100 (Unity 4.21.000 already latest); podspec version synced to 0.2.11.
+
 ## 0.2.10
 
 * Chore: Bumped dependencies - `dio` ^5.11.1, `firebase_core` ^4.15.0, `firebase_messaging` ^16.7.0, `flutter_local_notifications` ^22.3.1, `onesignal_flutter` ^5.7.0 (iOS minimum is now 15.0, which adhub already required), `package_info_plus` ^10.2.2, `permission_handler` ^13.0.2, `shared_preferences` ^2.5.6, `url_launcher` ^6.3.3.
