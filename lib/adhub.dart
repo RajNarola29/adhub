@@ -204,44 +204,49 @@ class Adhub extends HookWidget {
               onInitComplete: () async {
                 final prefs = await SharedPreferences.getInstance();
                 rateUsTimerRef.value?.cancel();
-                rateUsTimerRef.value = Timer.periodic(
-                  Duration(
-                    seconds:
-                        mainJson
-                            .data?['version_config']?[version]?['globalConfig']?['rateUsTimer'] ??
-                        30,
-                  ),
-                  (timer) async {
-                    final bool rateUsCompleted =
-                        prefs.getBool('rate_us_completed') ?? false;
+                rateUsTimerRef.value = null;
+                final int rateUsSeconds =
+                    (mainJson.data?['version_config']?[version]?['globalConfig']?['rateUsTimer']
+                            as num?)
+                        ?.toInt() ??
+                    30;
+                // rateUsTimer of -1 (any negative value) turns the rate-us
+                // timer off completely.
+                if (rateUsSeconds >= 0) {
+                  rateUsTimerRef.value = Timer.periodic(
+                    Duration(seconds: rateUsSeconds),
+                    (timer) async {
+                      final bool rateUsCompleted =
+                          prefs.getBool('rate_us_completed') ?? false;
 
-                    if (rateUsCompleted) {
-                      timer.cancel();
-                      return;
-                    }
-
-                    final String? notNowStr = prefs.getString(
-                      'rate_us_not_now_timestamp',
-                    );
-                    if (notNowStr != null) {
-                      final notNowTime = DateTime.parse(notNowStr);
-                      if (DateTime.now().difference(notNowTime).inDays < 3) {
+                      if (rateUsCompleted) {
                         timer.cancel();
                         return;
                       }
-                    }
 
-                    final InAppReview inAppReview = InAppReview.instance;
-                    final bool isInAppReviewAvailable = await inAppReview
-                        .isAvailable();
+                      final String? notNowStr = prefs.getString(
+                        'rate_us_not_now_timestamp',
+                      );
+                      if (notNowStr != null) {
+                        final notNowTime = DateTime.parse(notNowStr);
+                        if (DateTime.now().difference(notNowTime).inDays < 3) {
+                          timer.cancel();
+                          return;
+                        }
+                      }
 
-                    if (isInAppReviewAvailable &&
-                        !mainJson.isReviewDialogOpen) {
-                      mainJson.isReviewDialogOpen = true;
-                      AdhubDialogs.showRateUsDialog(mainJson);
-                    }
-                  },
-                );
+                      final InAppReview inAppReview = InAppReview.instance;
+                      final bool isInAppReviewAvailable = await inAppReview
+                          .isAvailable();
+
+                      if (isInAppReviewAvailable &&
+                          !mainJson.isReviewDialogOpen) {
+                        mainJson.isReviewDialogOpen = true;
+                        AdhubDialogs.showRateUsDialog(mainJson);
+                      }
+                    },
+                  );
+                }
                 final String oneSignalKey =
                     mainJson.data?['app']?['onesignal_app_id'] ?? "";
 

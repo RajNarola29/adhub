@@ -1,3 +1,10 @@
+## 0.2.12
+
+* Feat: setting `globalConfig.rateUsTimer` to `-1` in the version config turns the rate-us timer off completely (no timer, no dialog). Missing value still defaults to 30 seconds.
+* Chore: Bumped dependencies to latest - `firebase_core` ^5.3.0, `firebase_messaging` ^17.2.0, `flutter_local_notifications` ^23.2.0, `google_mobile_ads` ^9.3.0, `onesignal_flutter` ^5.9.1, `flutter_svg` ^2.6.0, `permission_handler` ^13.1.1, `provider` ^6.1.6.
+* Chore: Android - `play-services-ads` 25.6.0, AppLovin adapter 13.7.1.0, Meta adapter 6.22.1.0, Unity adapter 4.22.0.0 and `unity-ads` 4.22.0.
+* Chore: iOS - Swift Package Manager adapters AppLovin 13.7.100, Meta 6.22.101, Unity 4.22.000; podspec version synced to 0.2.12.
+
 ## 0.2.11
 
 * Chore: Bumped dependencies to latest - `firebase_core` ^5.2.0, `firebase_messaging` ^17.1.0, `flutter_local_notifications` ^23.0.2, `google_mobile_ads` ^9.2.0, `onesignal_flutter` ^5.8.0, `flutter_svg` ^2.4.0, `flutter_hooks` ^0.21.4.
