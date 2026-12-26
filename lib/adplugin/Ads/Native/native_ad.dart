@@ -7,6 +7,7 @@ import '../../Ads/HouseAd/house_native_ad.dart';
 import '../../AdsWidget/AppLovin/Native/applovin_native.dart';
 import '../../AdsWidget/Google/Native/google_native.dart';
 import '../../MainJson/main_json.dart';
+import '../../Utils/ad_source.dart';
 
 class NativeAd extends HookWidget {
   final BuildContext parentContext;
@@ -59,20 +60,26 @@ class NativeAd extends HookWidget {
         return;
       }
 
-      switch (screenConfig['native']) {
-        case 0:
+      switch (resolveWidgetAdChoice(
+        globalSource: v?['globalConfig']?['nativeSource'],
+        screenValue: screenConfig['native'],
+      )) {
+        case AdChoice.google:
           nativeWidget.value = GoogleNative(
             onFailed: showHouseAd,
             margin: margin ?? mainJson.nativeMargin,
           );
           break;
-        case 1:
+        case AdChoice.applovin:
           nativeWidget.value = ApplovinNative(
             onFailed: showHouseAd,
             margin: margin ?? mainJson.nativeMargin,
           );
           break;
-        default:
+        case AdChoice.house:
+          showHouseAd();
+          break;
+        case AdChoice.none:
           nativeWidget.value = const SizedBox(height: 0, width: 0);
           break;
       }

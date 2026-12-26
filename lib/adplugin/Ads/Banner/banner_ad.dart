@@ -7,6 +7,7 @@ import '../../Ads/HouseAd/house_banner_ad.dart';
 import '../../AdsWidget/AppLovin/Banner/applovin_banner.dart';
 import '../../AdsWidget/Google/Banner/google_banner.dart';
 import '../../MainJson/main_json.dart';
+import '../../Utils/ad_source.dart';
 
 class BannerAd extends HookWidget {
   final BuildContext parentContext;
@@ -56,14 +57,20 @@ class BannerAd extends HookWidget {
         return;
       }
 
-      switch (screenConfig['banner']) {
-        case 0:
+      switch (resolveWidgetAdChoice(
+        globalSource: v?['globalConfig']?['bannerSource'],
+        screenValue: screenConfig['banner'],
+      )) {
+        case AdChoice.google:
           bannerWidget.value = GoogleBanner(onFailed: showHouseAd);
           break;
-        case 1:
+        case AdChoice.applovin:
           bannerWidget.value = ApplovinBanner(onFailed: showHouseAd);
           break;
-        default:
+        case AdChoice.house:
+          showHouseAd();
+          break;
+        case AdChoice.none:
           bannerWidget.value = const SizedBox(height: 0, width: 0);
           break;
       }

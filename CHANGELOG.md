@@ -1,3 +1,8 @@
+## 0.2.13
+
+* Feat: `globalConfig.bannerSource` and `globalConfig.nativeSource` can force every screen's banner / native ad to `"google"`, `"applovin"` or `"house"` (house ads only, no Google or AppLovin request). Missing, `"perScreen"` or an unknown value keeps the old behaviour, so existing configs and older panel versions are unaffected. `globalBanner` / `globalNative` = `false` still turns the ad type off and wins over the source. A screen set to no ad stays empty, and a forced Google / AppLovin ad that fails to load still falls back to a house ad as before.
+* Tests: added unit tests for the new source resolver (`test/ad_source_test.dart`).
+
 ## 0.2.12
 
 * Feat: setting `globalConfig.rateUsTimer` to `-1` in the version config turns the rate-us timer off completely (no timer, no dialog). Missing value still defaults to 30 seconds.

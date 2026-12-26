@@ -136,6 +136,21 @@ When configuring `actions` in your JSON, use the following integer index to sele
 
 ---
 
+## Banner and Native Source
+
+Each screen picks its banner / native ad with `banner` / `native` (`0` = Google, `1` = AppLovin, anything else = no ad). To override that for every screen at once, set `bannerSource` / `nativeSource` inside `globalConfig` of the version:
+
+| Value | Result |
+|---|---|
+| missing, `"perScreen"` or anything unknown | each screen uses its own `banner` / `native` value (default) |
+| `"google"` | every screen that shows this ad type uses Google |
+| `"applovin"` | every screen that shows this ad type uses AppLovin |
+| `"house"` | every screen that shows this ad type shows a house ad only |
+
+The existing `globalBanner` / `globalNative` switches still win: `false` turns that ad type off, and the source is then ignored. A screen set to no ad stays empty whatever the source is. With `"house"`, an empty or disabled `house_ads` list leaves the slot blank (it never falls back to Google or AppLovin).
+
+---
+
 ## License
 
 MIT © [Raj Narola](https://github.com/RajNarola29)
