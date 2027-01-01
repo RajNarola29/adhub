@@ -37,4 +37,44 @@ void main() {
       }
     }
   });
+
+  group('rotation', () {
+    var turn = 0;
+    AdChoice pick(Object? rotation, {Object? screen = 0}) => resolveWidgetAdChoice(
+          globalSource: 'rotation',
+          screenValue: screen,
+          rotation: rotation,
+          nextTurn: () => turn++,
+        );
+    setUp(() => turn = 0);
+
+    test('steps through the list and starts again', () {
+      const list = ['google', 'applovin', 'house', 'none'];
+      expect([for (var i = 0; i < 6; i++) pick(list)], [
+        AdChoice.google,
+        AdChoice.applovin,
+        AdChoice.house,
+        AdChoice.none,
+        AdChoice.google,
+        AdChoice.applovin,
+      ]);
+    });
+
+    test('a screen with no ad uses no turn', () {
+      expect(pick(['house', 'google'], screen: -1), AdChoice.none);
+      expect(pick(['house', 'google']), AdChoice.house);
+    });
+
+    test('unknown steps are skipped', () {
+      expect(pick(['junk', 'house']), AdChoice.house);
+    });
+
+    test('a missing or unusable list follows the screen', () {
+      for (final list in [null, [], ['junk'], 'house']) {
+        expect(pick(list), AdChoice.google);
+        expect(pick(list, screen: 1), AdChoice.applovin);
+      }
+      expect(turn, 0);
+    });
+  });
 }

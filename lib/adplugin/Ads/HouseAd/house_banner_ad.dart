@@ -26,8 +26,7 @@ class HouseBannerAd extends StatelessWidget {
     final double btnFontSize = isIpad ? 15 : 12;
     final double brandingSize = isIpad ? 10 : 8;
 
-    final double ratingValue =
-        double.tryParse('${ad['rating'] ?? '4.5'}') ?? 4.5;
+    final double? ratingValue = houseAdRating(ad);
 
     final String cta = '${ad['cta'] ?? ''}'.trim();
     final String btnLabel =
@@ -120,19 +119,21 @@ class HouseBannerAd extends StatelessWidget {
                         height: brandingSize - 2,
                         package: 'adhub',
                       ),
-                      const SizedBox(width: 6),
-                      Container(width: 1, height: starSize, color: descColor),
-                      const SizedBox(width: 6),
-                      ...buildAdStars(ratingValue, starSize),
-                      const SizedBox(width: 3),
-                      Text(
-                        '${ratingValue % 1 == 0 ? ratingValue.toInt() : ratingValue} Ratings',
-                        style: TextStyle(
-                          fontSize: descFontSize,
-                          color: Colors.amber,
-                          fontWeight: FontWeight.w600,
+                      if (ratingValue != null) ...[
+                        const SizedBox(width: 6),
+                        Container(width: 1, height: starSize, color: descColor),
+                        const SizedBox(width: 6),
+                        ...buildAdStars(ratingValue, starSize),
+                        const SizedBox(width: 3),
+                        Text(
+                          '${ratingValue % 1 == 0 ? ratingValue.toInt() : ratingValue} Ratings',
+                          style: TextStyle(
+                            fontSize: descFontSize,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 2),

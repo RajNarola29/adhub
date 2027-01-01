@@ -63,6 +63,8 @@ class NativeAd extends HookWidget {
       switch (resolveWidgetAdChoice(
         globalSource: v?['globalConfig']?['nativeSource'],
         screenValue: screenConfig['native'],
+        rotation: v?['globalConfig']?['nativeRotation'],
+        nextTurn: AdTurns.nextNative,
       )) {
         case AdChoice.google:
           nativeWidget.value = GoogleNative(

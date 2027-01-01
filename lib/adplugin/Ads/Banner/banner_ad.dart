@@ -60,6 +60,8 @@ class BannerAd extends HookWidget {
       switch (resolveWidgetAdChoice(
         globalSource: v?['globalConfig']?['bannerSource'],
         screenValue: screenConfig['banner'],
+        rotation: v?['globalConfig']?['bannerRotation'],
+        nextTurn: AdTurns.nextBanner,
       )) {
         case AdChoice.google:
           bannerWidget.value = GoogleBanner(onFailed: showHouseAd);

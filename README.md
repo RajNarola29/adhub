@@ -146,8 +146,24 @@ Each screen picks its banner / native ad with `banner` / `native` (`0` = Google,
 | `"google"` | every screen that shows this ad type uses Google |
 | `"applovin"` | every screen that shows this ad type uses AppLovin |
 | `"house"` | every screen that shows this ad type shows a house ad only |
+| `"rotation"` | screens take turns through `bannerRotation` / `nativeRotation` |
 
 The existing `globalBanner` / `globalNative` switches still win: `false` turns that ad type off, and the source is then ignored. A screen set to no ad stays empty whatever the source is. With `"house"`, an empty or disabled `house_ads` list leaves the slot blank (it never falls back to Google or AppLovin).
+
+### Rotation
+
+```json
+"globalConfig": {
+  "bannerSource": "rotation",
+  "bannerRotation": ["google", "google", "google", "house"]
+}
+```
+
+Steps are `"google"`, `"applovin"`, `"house"` and `"none"`. One list serves all screens: each screen that loads the ad takes the next step. Banner and native count separately, and both start again when the app restarts. Screens set to no ad use no turn.
+
+### House ad types
+
+Each entry in `house_ads.apps` can set `type`: `"app"` (default), `"website"`, `"youtube"`, `"video"` or `"discord"`. `store_url` is the link that opens and `cta` is the button text. Stars are shown only for `"app"` entries that have a `rating`.
 
 ---
 

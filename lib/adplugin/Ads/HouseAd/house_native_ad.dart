@@ -38,7 +38,7 @@ class HouseNativeAd extends StatelessWidget {
     final double btnHeight = isIpad ? 60 : 48;
     final double btnFontSize = isIpad ? 20 : 16;
 
-    final double ratingValue = double.tryParse('${ad['rating'] ?? '4.5'}') ?? 4.5;
+    final double? ratingValue = houseAdRating(ad);
     final String cta = '${ad['cta'] ?? ''}'.trim();
     final String btnLabel =
         cta.isNotEmpty ? cta : (Platform.isIOS ? 'GET APP' : 'INSTALL APP');
@@ -96,18 +96,20 @@ class HouseNativeAd extends StatelessWidget {
                 SvgPicture.asset(nameAsset, height: 9, package: 'adhub'),
               ],
             ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(mainAxisSize: MainAxisSize.min, children: buildAdStars(ratingValue, starSize)),
-                const SizedBox(width: 6),
-                Text(
-                  '${ratingValue % 1 == 0 ? ratingValue.toInt() : ratingValue} Ratings',
-                  style: TextStyle(fontSize: ratingTextSize, color: Colors.amber, fontWeight: FontWeight.w600),
-                ),
-              ],
-            ),
+            if (ratingValue != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(mainAxisSize: MainAxisSize.min, children: buildAdStars(ratingValue, starSize)),
+                  const SizedBox(width: 6),
+                  Text(
+                    '${ratingValue % 1 == 0 ? ratingValue.toInt() : ratingValue} Ratings',
+                    style: TextStyle(fontSize: ratingTextSize, color: Colors.amber, fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: 8),
             Text(
               '${ad['description'] ?? ''}',

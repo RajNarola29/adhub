@@ -1,3 +1,10 @@
+## 0.2.14
+
+* Feat: `globalConfig.bannerSource` / `nativeSource` accept `"rotation"`, which steps through `bannerRotation` / `nativeRotation` (a list of `"google"`, `"applovin"`, `"house"`, `"none"`) across all screens. Older versions treat `"rotation"` as `"perScreen"`.
+* Feat: house ads can promote more than apps. An entry with `"type"` set to `"website"`, `"youtube"`, `"video"` or `"discord"` shows no star rating. A missing `type` means `"app"`.
+* Change: an app entry with no `rating` (or an empty one) now shows no stars instead of 4.5.
+* Fix: a `rating` above 5 crashed the house ad widget. It is now limited to 0-5.
+
 ## 0.2.13
 
 * Feat: `globalConfig.bannerSource` and `globalConfig.nativeSource` can force every screen's banner / native ad to `"google"`, `"applovin"` or `"house"` (house ads only, no Google or AppLovin request). Missing, `"perScreen"` or an unknown value keeps the old behaviour, so existing configs and older panel versions are unaffected. `globalBanner` / `globalNative` = `false` still turns the ad type off and wins over the source. A screen set to no ad stays empty, and a forced Google / AppLovin ad that fails to load still falls back to a house ad as before.
